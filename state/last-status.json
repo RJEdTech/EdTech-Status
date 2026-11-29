@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-29T07:54:59.068Z",
+  "checkedAt": "2026-11-29T16:36:30.713Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "degraded",
@@ -23,7 +23,7 @@
     "kwlhub": "operational",
     "scoir": "operational",
     "autodesk": "degraded",
-    "onshape": "operational",
+    "onshape": "degraded",
     "arbitersports": "operational",
     "maxpreps": "operational",
     "neptune": "operational",
