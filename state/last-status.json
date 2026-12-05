@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T18:47:51.097Z",
+  "checkedAt": "2026-12-05T01:25:09.543Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "operational",
@@ -25,12 +25,12 @@
     "autodesk": "operational",
     "onshape": "operational",
     "arbitersports": "operational",
-    "maxpreps": "operational",
+    "maxpreps": "breakage",
     "neptune": "operational",
     "atgenius": "operational",
     "swank": "operational",
     "projectstem": "operational",
     "aws": "operational",
-    "cloudflare": "degraded"
+    "cloudflare": "operational"
   }
 }
