@@ -1,0 +1,92 @@
+name: Keep collect running
+
+# WHY THIS EXISTS. collect.yml asks GitHub for a run every 10 minutes, but
+# GitHub load-sheds scheduled workflows. Measured early December 2026: one
+# Collect status run every 8-14 hours instead of 144 a day, so tiles went stale
+# and outages could go unseen for most of a day.
+#
+# Manually dispatched runs are NOT load-shed (the run started by hand on
+# 2026-12-05 began within seconds). So this workflow dispatches collect.yml
+# itself, every 10 minutes, using the built-in GITHUB_TOKEN. GitHub lets a
+# GITHUB_TOKEN start workflow_dispatch runs (the one exception to its
+# "workflows can't trigger workflows" rule), so no personal token or outside
+# service is needed.
+#
+# A job may run for at most 6 hours, so each run loops for about 5.5 hours and
+# then dispatches a fresh copy of itself (the "hand off" step).
+#
+# SELF-HEALING. The hourly cron below is only a backup: if the chain ever
+# breaks, the next cron run GitHub actually fires restarts it. If a chain is
+# already alive, the cron-started run sees it and exits within about a minute.
+# collect.yml keeps its own cron as a second backup.
+#
+# DO NOT add a workflow-level concurrency group here: the hand-off run starts
+# while the old run is finishing, and a group would queue or cancel it. The
+# "one chain only" rule is enforced by the startup check instead (oldest
+# running chain wins).
+#
+# If GitHub ever objects to a long-running loop, the fallback is an external
+# ping (e.g. cron-job.org) at collect.yml's workflow_dispatch, which needs a
+# fine-grained token with Actions: write on this repo only.
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Exit if another keep-alive chain is already running
+        id: guard
+        run: |
+          set -uo pipefail
+          # Give a run that just handed off to us time to finish and exit.
+          sleep 60
+          older=$(gh run list --workflow keepalive.yml --limit 20 \
+                    --json databaseId,status \
+                    --jq "[.[] | select(.status != \"completed\" and .databaseId < ${GITHUB_RUN_ID})] | length")
+          if [ "${older:-0}" != "0" ]; then
+            echo "An older keep-alive run is still active — this one is not needed."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No other chain running — this run takes over."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dispatch Collect status every 10 minutes
+        if: steps.guard.outputs.skip == 'false'
+        run: |
+          set -uo pipefail
+          end=$(( $(date +%s) + 325 * 60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            active=$(gh run list --workflow collect.yml --limit 5 \
+                       --json status \
+                       --jq '[.[] | select(.status != "completed")] | length' || echo "?")
+            if [ "$active" = "0" ]; then
+              if gh workflow run collect.yml --ref main; then
+                echo "$(date -u +%H:%M) dispatched Collect status"
+              else
+                echo "::warning::$(date -u +%H:%M) could not dispatch Collect status — will retry next cycle"
+              fi
+            else
+              echo "$(date -u +%H:%M) Collect status already queued or running ($active) — skipped this cycle"
+            fi
+            sleep 600
+          done
+
+      - name: Hand off to a fresh keep-alive run
+        if: ${{ !cancelled() && steps.guard.outputs.skip == 'false' }}
+        run: |
+          gh workflow run keepalive.yml --ref main \
+            && echo "Handed off to a new keep-alive run." \
+            || echo "::warning::Hand-off failed — the hourly cron will restart the chain."
