@@ -1,11 +1,8 @@
 {
-  "fetchedAt": "2026-12-05T09:20:44.890Z",
+  "fetchedAt": "2026-12-05T15:02:34.286Z",
   "severity": "operational",
   "statusLabel": "Reachable",
-  "statusDetail": "HTTP 403",
-  "parseError": {
-    "message": "MaxPreps probe returned HTTP 403 — https://www.maxpreps.com/ may have moved. Update the target in fetch-athletics-probes.yml.",
-    "firstFailedAt": "2026-12-04T18:47:25.110Z"
-  },
-  "lastSuccessfulParse": "2026-09-22T04:58:46.338Z"
+  "statusDetail": "HTTP 403 (auth-gated edge)",
+  "parseError": null,
+  "lastSuccessfulParse": "2026-12-05T15:02:34.286Z"
 }
