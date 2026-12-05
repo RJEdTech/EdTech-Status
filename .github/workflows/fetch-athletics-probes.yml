@@ -46,7 +46,7 @@ jobs:
           const fs = require('fs');
 
           const TARGETS = [
-            { name: 'MaxPreps',         url: 'https://www.maxpreps.com/', out: 'maxpreps.json' },
+            { name: 'MaxPreps',         url: 'https://www.maxpreps.com/', out: 'maxpreps.json', forbiddenIsUp: true },
             { name: 'Neptune GameTime', url: 'https://neptunenow.com/',   out: 'neptune.json'  },
             { name: 'ATGenius',         url: 'https://atgenius.com/',     out: 'atgenius.json' },
             { name: 'Flint',            url: 'https://app.flintk12.com/', out: 'flint.json', forbiddenIsUp: true },
