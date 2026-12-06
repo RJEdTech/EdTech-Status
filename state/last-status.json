@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T11:50:37.849Z",
+  "checkedAt": "2026-12-06T12:00:57.496Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "operational",
@@ -20,7 +20,7 @@
     "canva": "operational",
     "noredink": "operational",
     "vhlcentral": "operational",
-    "kwlhub": "operational",
+    "kwlhub": "breakage",
     "scoir": "operational",
     "autodesk": "operational",
     "onshape": "operational",
