@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T13:52:28.732Z",
+  "checkedAt": "2026-12-08T14:02:18.590Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "degraded",
@@ -11,7 +11,7 @@
     "rj-website": "operational",
     "copyleaks": "degraded",
     "aspiredu": "operational",
-    "deltamath": "breakage",
+    "deltamath": "operational",
     "finalsite": "operational",
     "hudl": "operational",
     "explorelearning": "operational",
