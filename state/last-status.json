@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-09T15:24:27.701Z",
+  "checkedAt": "2026-12-09T15:34:23.123Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "breakage",
     "myrj": "operational",
-    "vivi": "operational",
+    "vivi": "breakage",
     "flint": "operational",
     "respondus": "breakage",
     "ruvna": "breakage",
