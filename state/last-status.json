@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T16:44:21.023Z",
+  "checkedAt": "2026-12-10T16:54:50.340Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "degraded",
@@ -7,7 +7,7 @@
     "vivi": "operational",
     "flint": "operational",
     "respondus": "operational",
-    "ruvna": "operational",
+    "ruvna": "breakage",
     "rj-website": "operational",
     "copyleaks": "degraded",
     "aspiredu": "operational",
