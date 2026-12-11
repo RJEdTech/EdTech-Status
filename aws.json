@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-11T16:14:54.785Z",
+  "fetchedAt": "2026-12-11T17:05:00.798Z",
   "source": "https://status.aws.amazon.com/rss/all.rss",
   "severity": "operational",
   "activeCount": 0,
   "firstIncidentTitle": "",
   "parseError": null,
   "fetchTrouble": null,
-  "lastSuccessfulParse": "2026-12-11T16:14:54.785Z"
+  "lastSuccessfulParse": "2026-12-11T17:05:00.798Z"
 }
