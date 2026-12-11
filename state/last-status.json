@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T14:53:54.883Z",
+  "checkedAt": "2026-12-11T15:04:07.723Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "degraded",
@@ -15,7 +15,7 @@
     "finalsite": "operational",
     "hudl": "operational",
     "explorelearning": "operational",
-    "gimkit": "operational",
+    "gimkit": "degraded",
     "soundtrap": "operational",
     "canva": "operational",
     "noredink": "operational",
