@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-13T14:43:08.584Z",
+  "fetchedAt": "2026-12-13T15:43:20.424Z",
   "source": "synthetic-check",
   "target": "https://www.regisjesuit.com/",
   "severity": "operational",
   "statusLabel": "Operating normally",
   "statusDetail": null,
   "parseError": null,
-  "lastSuccessfulParse": "2026-12-13T14:43:08.584Z"
+  "lastSuccessfulParse": "2026-12-13T15:43:20.424Z"
 }
