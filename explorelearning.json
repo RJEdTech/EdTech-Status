@@ -1,13 +1,9 @@
 {
-  "fetchedAt": "2026-12-13T03:58:39.561Z",
+  "fetchedAt": "2026-12-13T04:08:41.610Z",
   "source": "https://www.explorelearning.com/our-products/site-status",
   "status": "operational",
   "notice": null,
   "parseError": null,
-  "fetchTrouble": {
-    "message": "Timed out after 15s fetching the source.",
-    "firstFailedAt": "2026-12-13T03:58:39.561Z",
-    "consecutiveFailures": 1
-  },
-  "lastSuccessfulParse": "2026-12-13T03:28:33.784Z"
+  "fetchTrouble": null,
+  "lastSuccessfulParse": "2026-12-13T04:08:41.610Z"
 }
