@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T16:54:29.719Z",
+  "checkedAt": "2026-12-15T17:04:29.877Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "operational",
@@ -10,7 +10,7 @@
     "ruvna": "breakage",
     "rj-website": "operational",
     "copyleaks": "operational",
-    "aspiredu": "operational",
+    "aspiredu": "breakage",
     "deltamath": "operational",
     "finalsite": "operational",
     "hudl": "operational",
@@ -23,7 +23,7 @@
     "kwlhub": "operational",
     "scoir": "operational",
     "autodesk": "operational",
-    "onshape": "operational",
+    "onshape": "breakage",
     "arbitersports": "operational",
     "maxpreps": "operational",
     "neptune": "operational",
