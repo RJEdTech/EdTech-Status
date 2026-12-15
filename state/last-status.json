@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-15T17:14:21.465Z",
+  "checkedAt": "2026-12-15T17:24:21.430Z",
   "vendors": {
     "instructure": "operational",
-    "blackbaud": "breakage",
+    "blackbaud": "operational",
     "myrj": "operational",
     "vivi": "operational",
     "flint": "operational",
@@ -10,8 +10,8 @@
     "ruvna": "operational",
     "rj-website": "operational",
     "copyleaks": "operational",
-    "aspiredu": "operational",
-    "deltamath": "operational",
+    "aspiredu": "breakage",
+    "deltamath": "breakage",
     "finalsite": "operational",
     "hudl": "operational",
     "explorelearning": "operational",
