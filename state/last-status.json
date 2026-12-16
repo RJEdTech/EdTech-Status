@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T06:00:28.451Z",
+  "checkedAt": "2026-12-16T06:10:38.149Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "operational",
@@ -12,7 +12,7 @@
     "copyleaks": "operational",
     "aspiredu": "operational",
     "deltamath": "operational",
-    "finalsite": "degraded",
+    "finalsite": "operational",
     "hudl": "operational",
     "explorelearning": "operational",
     "gimkit": "operational",
