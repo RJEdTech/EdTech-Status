@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T05:50:11.473Z",
+  "checkedAt": "2026-12-18T06:00:35.426Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "operational",
@@ -11,9 +11,9 @@
     "rj-website": "operational",
     "copyleaks": "operational",
     "aspiredu": "operational",
-    "deltamath": "operational",
+    "deltamath": "breakage",
     "finalsite": "operational",
-    "hudl": "operational",
+    "hudl": "breakage",
     "explorelearning": "operational",
     "gimkit": "operational",
     "soundtrap": "operational",
@@ -23,7 +23,7 @@
     "kwlhub": "operational",
     "scoir": "operational",
     "autodesk": "degraded",
-    "onshape": "operational",
+    "onshape": "breakage",
     "arbitersports": "operational",
     "maxpreps": "operational",
     "neptune": "operational",
