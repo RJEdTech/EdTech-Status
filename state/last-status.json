@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T15:35:17.194Z",
+  "checkedAt": "2026-12-18T15:45:04.661Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "operational",
@@ -8,7 +8,7 @@
     "flint": "operational",
     "respondus": "operational",
     "ruvna": "operational",
-    "rj-website": "operational",
+    "rj-website": "major",
     "copyleaks": "operational",
     "aspiredu": "operational",
     "deltamath": "operational",
