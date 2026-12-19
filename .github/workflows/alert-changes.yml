@@ -13,6 +13,18 @@ name: Alert on status changes
 # First run after deployment writes state and sends no alerts (no baseline to
 # compare against). Subsequent runs only post when something actually changed.
 #
+# NOISE RULES (Dec 2026). A replay of 6-19 Dec showed 152 Teams cards in 13
+# days, and 82 of them were nothing but our own status fetch failing for one
+# run and working on the next. No vendor was actually down in any of them.
+#   1. A failed check is retried once, then HELD: the vendor keeps its last
+#      good reading and nothing is posted. "Status check broken" is only
+#      posted after BREAKAGE_STRIKES failed runs in a row (about an hour).
+#   2. Secondary-tier tools do not post for "Degraded" (minor incident or
+#      scheduled maintenance). They post for partial and major outages, and
+#      for the recovery from one. Critical and Core still post every change.
+#      Set SECONDARY_QUIET_DEGRADED to false to get those cards back.
+# The dashboard itself is unchanged and still shows every reading.
+#
 # PUSH RACE: the scraper workflows commit to main every 5 minutes, so a plain
 # `git push` here loses the race regularly ("failed to push some refs / fetch
 # first"). The commit step retries with a fetch-and-reapply loop plus randomized
@@ -200,6 +212,54 @@ jobs:
           };
 
           const STATE_PATH = 'state/last-status.json';
+
+          // ---------- Noise rules (see the header comment) ----------
+          // Runs come roughly every 10 minutes, so 6 strikes is about an hour.
+          const BREAKAGE_STRIKES = 6;
+          const SECONDARY_QUIET_DEGRADED = true;
+          const FETCH_RETRY_DELAY_MS = 3000;
+
+          // The level a reading counts as for alerting. For secondary tools,
+          // "degraded" counts the same as "operational", so moving between the
+          // two posts nothing, while partial/major and the way back still post.
+          function alertLevel(vendor, severity) {
+            if (SECONDARY_QUIET_DEGRADED && vendor.tier === 'secondary' && severity === 'degraded') {
+              return 'operational';
+            }
+            return severity;
+          }
+
+          // Pure decision step: given the last saved state and this run's raw
+          // readings, work out the state to save and the changes to announce.
+          // Kept free of I/O so it can be replayed against history in a test.
+          function decide(lastState, results, checkedAt) {
+            const prevVendors = (lastState && lastState.vendors) || {};
+            const prevStrikes = (lastState && lastState.strikes) || {};
+            const state = { checkedAt, vendors: {}, strikes: {} };
+            const changes = [];
+
+            for (const { vendor, severity: raw } of results) {
+              const previous = prevVendors[vendor.id];
+              let severity = raw;
+
+              if (raw === 'breakage') {
+                const strikes = (prevStrikes[vendor.id] || 0) + 1;
+                state.strikes[vendor.id] = strikes;
+                if (strikes < BREAKAGE_STRIKES && previous !== 'breakage') {
+                  console.log(`[${vendor.id}] check failed (${strikes}/${BREAKAGE_STRIKES}) — holding "${previous}"`);
+                  if (previous !== undefined) state.vendors[vendor.id] = previous;
+                  continue;
+                }
+              }
+
+              state.vendors[vendor.id] = severity;
+              if (previous === undefined) continue;   // new vendor — skip
+              if (severity === 'unknown') continue;   // don't alert on transient unknowns
+              if (alertLevel(vendor, previous) === alertLevel(vendor, severity)) continue;
+              changes.push({ vendor, from: previous, to: severity });
+            }
+            return { state, changes };
+          }
           const SEVERITY_RANK = { operational: 0, degraded: 1, partial: 2, major: 3, breakage: 4, unknown: -1 };
 
           // ---------- Crash guards ----------
@@ -232,7 +292,17 @@ jobs:
           // vendor endpoint can't stall the run.
           const HTTP_TIMEOUT_MS = 12000;
 
-          function fetchJson(url) {
+          // One retry after a short pause. Most failed checks are a single blip.
+          async function fetchJson(url) {
+            try { return await fetchJsonOnce(url); }
+            catch (e) {
+              console.log(`retrying after: ${e.message}`);
+              await new Promise((r) => setTimeout(r, FETCH_RETRY_DELAY_MS));
+              return fetchJsonOnce(url);
+            }
+          }
+
+          function fetchJsonOnce(url) {
             return new Promise((resolve, reject) => {
               const req = https.get(url, {
                 headers: { 'User-Agent': 'rj-edtech-status-alerter' },
@@ -435,27 +505,11 @@ jobs:
             // nothing changed — the previous version printed nothing on a quiet run.
             console.log(results.map((r) => `  ${r.vendor.id}: ${r.severity}`).join('\n'));
 
-            // Build current state
-            const currentState = {
-              checkedAt: new Date().toISOString(),
-              vendors: {},
-            };
-            for (const { vendor, severity } of results) {
-              currentState.vendors[vendor.id] = severity;
-            }
-
-            // Detect changes (skip on first run)
-            const changes = [];
-            if (!isFirstRun) {
-              for (const { vendor, severity } of results) {
-                const previous = lastState.vendors[vendor.id];
-                if (previous === undefined) continue;  // new vendor — skip
-                if (previous === severity) continue;
-                if (severity === 'unknown') continue;  // don't alert on transient unknowns
-
-                changes.push({ vendor, from: previous, to: severity });
-              }
-            }
+            // Build current state and detect changes (noise rules live in decide()).
+            // On a first run there is no baseline, so decide() finds no changes.
+            const decided = decide(isFirstRun ? null : lastState, results, new Date().toISOString());
+            const currentState = decided.state;
+            const changes = decided.changes;
 
             // Filter: infra-only changes suppressed unless a dependent is also red
             const isRed = (sev) => ['degraded', 'partial', 'major', 'breakage'].includes(sev);
