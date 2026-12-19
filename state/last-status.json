@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-19T11:44:18.831Z",
+  "checkedAt": "2026-12-19T11:54:51.914Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "operational",
     "myrj": "operational",
-    "vivi": "operational",
+    "vivi": "breakage",
     "flint": "operational",
     "respondus": "operational",
-    "ruvna": "operational",
+    "ruvna": "breakage",
     "rj-website": "operational",
     "copyleaks": "operational",
     "aspiredu": "operational",
