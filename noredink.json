@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-12-19T00:17:22.451Z",
+  "fetchedAt": "2026-12-19T01:08:41.362Z",
   "source": "https://noredinkstatus.com/",
   "severity": "operational",
   "banner": "Operational",
   "parseError": null,
   "fetchTrouble": null,
-  "lastSuccessfulParse": "2026-12-19T00:17:22.451Z"
+  "lastSuccessfulParse": "2026-12-19T01:08:41.362Z"
 }
