@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-20T18:04:43.269Z",
+  "fetchedAt": "2026-12-20T18:06:06.862Z",
   "source": "synthetic-check",
   "target": "https://regisjesuit.myschoolapp.com/app/faculty?svcid=edu",
-  "severity": "partial",
-  "statusLabel": "Login broken",
-  "statusDetail": "HTTP 403",
+  "severity": "operational",
+  "statusLabel": "Operating normally",
+  "statusDetail": null,
   "parseError": null,
-  "lastSuccessfulParse": "2026-12-20T18:04:43.269Z"
+  "lastSuccessfulParse": "2026-12-20T18:06:06.862Z"
 }
