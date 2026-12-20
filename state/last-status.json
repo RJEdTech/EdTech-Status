@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-20T18:05:25.098Z",
+  "checkedAt": "2026-12-20T18:07:00.366Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "operational",
-    "myrj": "operational",
+    "myrj": "partial",
     "vivi": "operational",
     "flint": "operational",
     "respondus": "operational",
