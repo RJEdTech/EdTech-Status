@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T08:52:32.930Z",
+  "checkedAt": "2026-12-20T09:02:36.503Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "operational",
@@ -34,8 +34,6 @@
     "cloudflare": "degraded"
   },
   "strikes": {
-    "blackbaud": 1,
-    "respondus": 1,
-    "ruvna": 1
+    "aspiredu": 1
   }
 }
