@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-20T07:01:43.131Z",
-  "severity": "operational",
-  "statusLabel": "Reachable",
-  "statusDetail": "HTTP 200",
+  "fetchedAt": "2026-12-20T07:42:11.803Z",
+  "severity": "major",
+  "statusLabel": "Unreachable",
+  "statusDetail": "Client network socket disconnected before secure TLS connection was established",
   "parseError": null,
-  "lastSuccessfulParse": "2026-12-06T12:00:41.411Z"
+  "lastSuccessfulParse": "2026-12-20T07:42:11.803Z"
 }
