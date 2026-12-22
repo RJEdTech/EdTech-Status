@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-22T00:40:44.711Z",
-  "severity": "major",
-  "statusLabel": "Unreachable",
-  "statusDetail": "timeout after 10000ms",
+  "fetchedAt": "2026-12-22T01:10:10.824Z",
+  "severity": "operational",
+  "statusLabel": "Reachable",
+  "statusDetail": "HTTP 200",
   "parseError": null,
-  "lastSuccessfulParse": "2026-12-22T00:40:44.711Z"
+  "lastSuccessfulParse": "2026-12-22T01:10:10.824Z"
 }
