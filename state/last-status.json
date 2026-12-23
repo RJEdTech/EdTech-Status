@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T13:05:54.775Z",
+  "checkedAt": "2026-12-23T13:15:32.823Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "degraded",
@@ -34,9 +34,8 @@
     "cloudflare": "operational"
   },
   "strikes": {
-    "vivi": 2,
-    "ruvna": 1,
-    "deltamath": 1,
-    "onshape": 1
+    "vivi": 3,
+    "ruvna": 2,
+    "aspiredu": 1
   }
 }
