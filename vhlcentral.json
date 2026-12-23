@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-23T13:55:00.445Z",
+  "fetchedAt": "2026-12-23T14:55:29.558Z",
   "severity": "operational",
   "statusLabel": "Reachable",
-  "statusDetail": "HTTP 200",
+  "statusDetail": "HTTP 403 (auth-gated edge)",
   "parseError": null,
-  "lastSuccessfulParse": "2026-10-17T22:47:41.046Z"
+  "lastSuccessfulParse": "2026-12-23T14:55:29.558Z"
 }
