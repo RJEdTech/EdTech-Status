@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T20:08:43.883Z",
+  "fetchedAt": "2026-12-28T21:08:55.861Z",
   "source": "synthetic-reachability (go.arbitersports.com + www1.arbitersports.com)",
   "severity": "operational",
   "services": [
@@ -17,5 +17,5 @@
     }
   ],
   "parseError": null,
-  "lastSuccessfulParse": "2026-12-28T20:08:43.883Z"
+  "lastSuccessfulParse": "2026-12-28T21:08:55.861Z"
 }
