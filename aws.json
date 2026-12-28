@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-28T19:48:21.746Z",
+  "fetchedAt": "2026-12-28T20:38:31.811Z",
   "source": "https://status.aws.amazon.com/rss/all.rss",
   "severity": "partial",
   "activeCount": 1,
   "firstIncidentTitle": "<![CDATA[Service is operating normally: [Resolved] Amazon Connect Real-Time Metrics Issue in EU-CENTRAL-1 Region]]>",
   "parseError": null,
   "fetchTrouble": null,
-  "lastSuccessfulParse": "2026-12-28T19:48:21.746Z"
+  "lastSuccessfulParse": "2026-12-28T20:38:31.811Z"
 }
