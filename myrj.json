@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-29T03:51:31.016Z",
+  "fetchedAt": "2026-12-29T04:52:59.708Z",
   "source": "synthetic-check",
   "target": "https://regisjesuit.myschoolapp.com/app/faculty?svcid=edu",
   "severity": "operational",
   "statusLabel": "Operating normally",
   "statusDetail": null,
   "parseError": null,
-  "lastSuccessfulParse": "2026-12-29T03:51:31.016Z"
+  "lastSuccessfulParse": "2026-12-29T04:52:59.708Z"
 }
