@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-31T12:05:48.658Z",
+  "fetchedAt": "2026-12-31T12:16:04.008Z",
   "source": "https://gimkit.crisp.watch/en/",
-  "severity": "partial",
+  "severity": "operational",
   "parseError": null,
   "fetchTrouble": null,
-  "lastSuccessfulParse": "2026-12-31T12:05:48.658Z"
+  "lastSuccessfulParse": "2026-12-31T12:16:04.008Z"
 }
