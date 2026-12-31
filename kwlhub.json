@@ -1,11 +1,8 @@
 {
-  "fetchedAt": "2026-12-31T19:48:53.684Z",
+  "fetchedAt": "2026-12-31T19:58:37.368Z",
   "severity": "operational",
   "statusLabel": "Reachable",
-  "statusDetail": "HTTP 403",
-  "parseError": {
-    "message": "The KWL Hub probe returned HTTP 403 — https://thekwlhub.com/ may have moved. Update the target in fetch-athletics-probes.yml.",
-    "firstFailedAt": "2026-12-31T19:48:53.684Z"
-  },
-  "lastSuccessfulParse": "2026-12-31T12:06:07.275Z"
+  "statusDetail": "HTTP 200",
+  "parseError": null,
+  "lastSuccessfulParse": "2026-12-31T19:58:37.368Z"
 }
