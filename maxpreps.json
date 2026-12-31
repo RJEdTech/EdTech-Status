@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T18:28:16.442Z",
+  "fetchedAt": "2026-12-31T19:29:09.241Z",
   "severity": "operational",
   "statusLabel": "Reachable",
   "statusDetail": "HTTP 403 (auth-gated edge)",
