@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30T11:26:35.342Z",
+  "checkedAt": "2027-01-01T11:35:55.258Z",
   "vendors": {
     "instructure": "operational",
     "blackbaud": "operational",
@@ -31,9 +31,13 @@
     "swank": "operational",
     "projectstem": "operational",
     "aws": "operational",
-    "cloudflare": "degraded"
+    "cloudflare": "operational"
   },
   "strikes": {
-    "blackbaud": 3
+    "blackbaud": 4,
+    "respondus": 1,
+    "deltamath": 1,
+    "autodesk": 1,
+    "onshape": 1
   }
 }
